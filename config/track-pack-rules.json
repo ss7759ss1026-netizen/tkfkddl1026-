@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "name": "SUNO TRACK PACK RULES",
+    "version": "1.0",
+    "date": "2026-12-16",
+    "approved_by": "SAMDADORA (인터뷰 확인)",
+    "note": "lyrics_max_chars 3000은 SAMDADORA 추정치다. 첫 실행 때 Suno 입력창에서 실제 한도를 확인하고 limits_verified를 true로 바꾼다."
+  },
+  "pack_size": 10,
+  "limits": {
+    "title_max_chars": 80,
+    "style_max_chars": 1000,
+    "lyrics_max_chars": 3000,
+    "limits_verified": false
+  },
+  "sung_words": { "min": 120, "max": 130 },
+  "structure": {
+    "required_order": ["Intro", "Verse 1", "Pre-Chorus", "Chorus", "Tag", "Verse 2", "Pre-Chorus", "Chorus", "Instrumental Break", "Final Chorus", "Tag", "Outro"],
+    "optional": { "Bridge": { "after": "Instrumental Break" } },
+    "outro_max_sung_lines": 2
+  },
+  "vocal": {
+    "default_pattern": "\\bfemale\\b",
+    "note": "기본은 부드러운 여성 보컬. 곡마다 바꾸면 경고만 낸다."
+  },
+  "set_vocabulary": {
+    "watchlist_max_tracks": 1,
+    "watchlist": [
+      "golden", "coffee", "latte", "espresso", "mug", "window", "sunlight", "sunrise",
+      "morning", "candle", "steam", "cozy", "honey", "velvet", "amber", "glow", "dawn",
+      "neon", "moonlight", "stardust", "heartbeat"
+    ],
+    "common_word_warn_tracks": 4,
+    "style_ngram": 4,
+    "style_ngram_warn_tracks": 3
+  },
+  "banned": {
+    "artist_names_from": "config/judge-rules.json#H3_ARTIST_REFERENCE_FORBIDDEN",
+    "artist_reference_phrases": ["in the style of", "sounds like", "sound-alike", "inspired by"],
+    "breakup_patterns": [
+      "\\bgood-?byes?\\b", "\\bbreak ?ups?\\b", "\\bbroke up\\b", "\\bbroken heart", "\\bheartbreak",
+      "\\bfarewell\\b", "\\bmy ex\\b", "\\byou left\\b", "\\bleft me\\b", "\\bwalked away\\b",
+      "\\bwe're over\\b", "\\bwithout you\\b", "\\bmiss you\\b"
+    ],
+    "rap_patterns": ["\\brap(s|ping|per)?\\b", "\\bhip-?hop vocal", "\\bspoken[- ]word\\b", "\\[rap"]
+  }
+}
