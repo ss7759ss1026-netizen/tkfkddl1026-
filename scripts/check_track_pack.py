@@ -72,7 +72,11 @@ def parse_pack(text: str) -> list[dict]:
 
 
 def _block_after(body: str, heading: str) -> str:
-    m = re.search(rf"^###\s+{heading}\b.*?^```[^\n]*\n(.*?)^```", body, flags=re.M | re.S | re.I)
+    head = re.search(rf"^###\s+{heading}\b[^\n]*\n", body, flags=re.M | re.I)
+    if not head:
+        return ""
+    section = re.split(r"^###\s", body[head.end():], maxsplit=1, flags=re.M)[0]
+    m = re.search(r"^```[^\n]*\n(.*?)^```", section, flags=re.M | re.S)
     return m.group(1).strip("\n") if m else ""
 
 

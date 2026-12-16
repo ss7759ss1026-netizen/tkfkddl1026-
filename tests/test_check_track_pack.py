@@ -85,3 +85,12 @@ def test_long_outro_warns(rules, sample_text):
 def test_section_tags_do_not_count_as_words():
     lyrics = "[Intro]\n[Verse 1]\nOne two three\n[Chorus]\nfour five"
     assert ctp.sung_words(lyrics) == 5
+
+
+def test_missing_style_block_is_not_filled_from_lyrics(rules, sample_text):
+    start = sample_text.index("### Style\n```text")
+    end = sample_text.index("```\n", start + len("### Style\n```text")) + len("```\n")
+    text = sample_text[:start] + "### Style\n" + sample_text[end:]
+    report = ctp.run(text, rules)
+    assert "style_missing" in rule_ids(report)
+    assert report["verdict"] == "FAIL"
